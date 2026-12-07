@@ -34,7 +34,9 @@ const Home = () => {
       </div>
       <Cards />
       <PlayToWin />
-      <LifeAtSpotify heading={"LIFE AT SPOTIFY * The Way We Play"} />
+      <div id="the-way-we-play">
+        <LifeAtSpotify heading={"LIFE AT SPOTIFY * The Way We Play"} />
+      </div>
       <OneTeam />
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 px-2">
         <CreamBox />
@@ -51,3 +53,4 @@ const Home = () => {
 };
 
 export default Home;
+

@@ -7,7 +7,7 @@ const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: "The Way We Play", path: "/" },
+    { name: "The Way We Play", path: `${import.meta.env.BASE_URL}#the-way-we-play`, anchor: true },
     { name: "Find Your Team", path: "/Men" },
     { name: "Start Your Journey", path: "/Kids" },
     { name: "Culture", path: "/Baby" },
@@ -32,17 +32,16 @@ const Header = () => {
 </Link>
         <nav className="hidden lg:flex flex-col items-center gap-2">
           <div className="flex gap-3">
-            {navLinks.slice(0, 3).map((link, index) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                className={`font-medium text-[14px] px-4 py-[10px] rounded-full whitespace-nowrap transition ${
-                  index === 0 ? "bg-[#F1F0EC] text-[#292929]" : linkStyle
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.slice(0, 3).map((link, index) => {
+              const className = `font-medium text-[14px] px-4 py-[10px] rounded-full whitespace-nowrap transition ${
+                index === 0 ? "bg-[#F1F0EC] text-[#292929]" : linkStyle
+              }`;
+              return link.anchor ? (
+                <a key={link.name} href={link.path} className={className}>{link.name}</a>
+              ) : (
+                <Link key={link.name} to={link.path} className={className}>{link.name}</Link>
+              );
+            })}
           </div>
 
           <div className="flex gap-3">
@@ -94,18 +93,15 @@ const Header = () => {
 
         <div className="flex flex-col justify-center px-6 sm:px-12 lg:px-20 h-[calc(100%-100px)]">
           <nav className="flex flex-col gap-4 sm:gap-5">
-            {navLinks.map((link, index) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center justify-between border-b border-white/20 pb-4 text-[27px] sm:text-[38px] md:text-[48px] font-bold tracking-tight hover:text-[#1ED760] transition-colors"
-              >
-                {link.name}
-
-                <ArrowUpRight size={25} className="shrink-0" />
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const className = "flex items-center justify-between border-b border-white/20 pb-4 text-[27px] sm:text-[38px] md:text-[48px] font-bold tracking-tight hover:text-[#1ED760] transition-colors";
+              const content = <>{link.name}<ArrowUpRight size={25} className="shrink-0" /></>;
+              return link.anchor ? (
+                <a key={link.name} href={link.path} onClick={() => setMenuOpen(false)} className={className}>{content}</a>
+              ) : (
+                <Link key={link.name} to={link.path} onClick={() => setMenuOpen(false)} className={className}>{content}</Link>
+              );
+            })}
           </nav>
 
           <button
@@ -121,3 +117,4 @@ const Header = () => {
 };
 
 export default Header;
+
